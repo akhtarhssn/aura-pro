@@ -1,0 +1,212 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --background: #070709;
+    --foreground: #ffffff;
+    --accent: #c8a96e;
+    --border: rgba(255, 255, 255, 0.06);
+    --ring: #c8a96e;
+    --gold: #c8a96e;
+    --gold-dim: rgba(200, 169, 110, 0.15);
+    --ff-disp: "Bebas Neue", sans-serif;
+    --ff-ui: "Syne", sans-serif;
+    --ff-body: "Crimson Pro", serif;
+    --radius: 0.625rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --font-sans: var(--ff-ui);
+  --font-display: var(--ff-disp);
+  --font-body: var(--ff-body);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+    cursor: none;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--ff-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--ff-disp);
+  }
+  ::selection {
+    background-color: rgba(200, 169, 110, 0.3);
+    color: #fff;
+  }
+}
+
+/* ─── SVG Scene ─────────────────────────────────── */
+.headphone-svg svg {
+  width: 650px;
+  height: auto;
+  overflow: visible;
+  margin-top: -80px;
+}
+
+/* ─── Custom Cursor ──────────────────────────────── */
+.custom-cursor {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #c8a96e;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(200, 169, 110, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.4s ease,
+    height 0.4s ease,
+    opacity 0.4s ease;
+}
+
+/* ─── Grain Overlay ──────────────────────────────── */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 99990;
+  animation: grain-shift 0.5s steps(2) infinite;
+}
+
+@keyframes grain-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-2%, 1%);
+  }
+  50% {
+    transform: translate(1%, -2%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+}
+
+/* ─── Scroll Cue ─────────────────────────────────── */
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(250%);
+    opacity: 0;
+  }
+}
+.scroll-line-indicator {
+  animation: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ─── Shimmer ─────────────────────────────────────── */
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+  to {
+    background-position: 200% center;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 169, 110, 0.4) 0%,
+    rgba(200, 169, 110, 1) 40%,
+    rgba(200, 169, 110, 0.4) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Horizontal Rule ────────────────────────────── */
+.hr-gold {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 169, 110, 0.4),
+    transparent
+  );
+}
+
+/* ─── Feature Card ───────────────────────────────── */
+.feature-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 0.4s ease,
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+.feature-card:hover {
+  border-color: rgba(200, 169, 110, 0.25);
+  background: linear-gradient(
+    135deg,
+    rgba(200, 169, 110, 0.06) 0%,
+    rgba(200, 169, 110, 0.02) 100%
+  );
+  transform: translateY(-4px);
+}
+
+/* ─── Nav ────────────────────────────────────────── */
+.nav-blur {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
